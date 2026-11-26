@@ -1,0 +1,25 @@
+---
+// Address, hours and contact band (home page, #visit).
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+const a = site.address;
+---
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap visit__grid">
+    <h2 id="visit-h" class="display visit__h">Come hungry.</h2>
+    <div class="visit__col">
+      <h3><Icon name="pin" /> Find us</h3>
+      <p>{a.venue}<br>{a.street}<br>{a.city}, {a.state} {a.zip}</p>
+      <a class="link" href={site.mapsUrl} target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <div class="visit__col">
+      <h3><Icon name="clock" /> Hours</h3>
+      {site.hours.map(h => <p>{h}</p>)}
+    </div>
+    <div class="visit__col">
+      <h3><Icon name="phone" /> Call or text</h3>
+      <p><a href={`tel:${site.phoneTel}`}>{site.phone}</a></p>
+      <a class="link" href={site.whatsapp} target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>

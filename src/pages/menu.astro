@@ -1,0 +1,31 @@
+---
+// Full menu on a kraft "tray liner" sheet. Content: src/data/menu.js.
+import Base from '../layouts/Base.astro';
+import MenuSection from '../components/MenuSection.astro';
+import Extras from '../components/Extras.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+import { sections } from '../data/menu.js';
+---
+<Base title="Menu" description="San Antonio Burgers menu: La Callejera, La Vendida, La Patrona, La Reina, salchipapa, Colombian hot dogs, add-ons and sauces.">
+  <section class="menu-page">
+    <div class="wrap menu-page__top">
+      <h1 class="display menu-page__h">Menu</h1>
+      <nav class="menu-jump" aria-label="Menu sections">
+        {sections.map(s => <a href={`#${s.id}`}>{s.title}</a>)}
+        <a href="#extras">Add-ons & sauces</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <div class="paper">
+        {sections.map(s => <MenuSection {...s} />)}
+        <Extras />
+        <p class="paper__foot">Prices and availability can change. Tell us about allergies when you order.</p>
+      </div>
+      <p class="center menu-page__cta">
+        <a class="btn btn--flame" href={site.orderUrl} target="_blank" rel="noopener"><Icon name="bag" /> Order online for pickup</a>
+        <a class="btn btn--ghost" href={`tel:${site.phoneTel}`}><Icon name="phone" /> Call {site.phone}</a>
+      </p>
+    </div>
+  </section>
+</Base>

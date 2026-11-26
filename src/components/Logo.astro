@@ -1,0 +1,10 @@
+---
+// The client's round flame logo beside the stacked name.
+import { site } from '../data/site.js';
+import { u } from '../lib/url.js';
+interface Props { class?: string; }
+---
+<a class:list={['logo', Astro.props.class]} href={u('/')} aria-label={`${site.name} home`}>
+  <img src={u('/images/sa-logo.png')} alt="" width="56" height="55">
+  <span class="logo__text">San Antonio<br>Burgers</span>
+</a>

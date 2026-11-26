@@ -1,0 +1,18 @@
+---
+// Add-ons and extra sauces, from src/data/menu.js.
+import Price from './Price.astro';
+import { addons, sauces } from '../data/menu.js';
+---
+<section class="menu-sec" id="extras" aria-labelledby="extras-h">
+  <h2 id="extras-h" class="menu-sec__h">Make it yours</h2>
+  <div class="extras">
+    <div>
+      <h3 class="extras__h">Add-ons</h3>
+      <ul class="addons">{addons.map(([n, p]) => <li><span>{n}</span><Price value={p} plus /></li>)}</ul>
+    </div>
+    <div>
+      <h3 class="extras__h">Extra sauce <Price value={sauces.price} plus /></h3>
+      <ul class="sauces">{sauces.list.map(s => <li class={s.spicy ? 'is-spicy' : undefined}>{s.name}{s.spicy && <span class="sr-only"> (spicy)</span>}</li>)}</ul>
+    </div>
+  </div>
+</section>

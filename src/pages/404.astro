@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url.js';
+---
+<Base title="Page not found">
+  <section class="notfound wrap">
+    <h1 class="display">Off the grill.</h1>
+    <p>That page doesn’t exist. The burgers do.</p>
+    <a class="btn btn--flame" href={u('/menu/')}>See the menu</a>
+  </section>
+</Base>

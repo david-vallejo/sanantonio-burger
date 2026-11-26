@@ -1,0 +1,7 @@
+---
+// "$12.99" with small dollar sign and cents, the way menu boards set prices.
+interface Props { value: string; plus?: boolean; }
+const { value, plus = false } = Astro.props;
+const [d, c] = value.split('.');
+---
+<span class="price"><span class="sr-only">{plus ? 'add ' : ''}${value}</span><span aria-hidden="true">{plus && '+'}<sup>$</sup>{d}<sup>{c}</sup></span></span>

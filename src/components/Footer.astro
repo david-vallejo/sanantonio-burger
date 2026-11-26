@@ -1,0 +1,35 @@
+---
+// Footer: logo, address, contact, socials and the Terrific Websites credit.
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+import { u } from '../lib/url.js';
+const a = site.address;
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src={u('/images/sa-logo.png')} alt={site.name} width="120" height="118" loading="lazy">
+    </div>
+    <div>
+      <h3>Find us</h3>
+      <p><a href={site.mapsUrl} target="_blank" rel="noopener">{a.venue}<br>{a.street}<br>{a.city}, {a.state} {a.zip}</a></p>
+    </div>
+    <div>
+      <h3>Talk to us</h3>
+      <p><a href={`tel:${site.phoneTel}`}>{site.phone}</a><br><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a><br><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div>
+      <h3>Follow along</h3>
+      <div class="footer__social">
+        {site.socials.map(s => <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}><Icon name={s.icon} /></a>)}
+      </div>
+      <p class="footer__sib">Craving chicken? {site.sibling.href && site.sibling.href !== '#' ? <a href={site.sibling.href}>{site.sibling.name}</a> : site.sibling.name} cooks in the same kitchen.</p>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="wrap">
+      <span>&copy; {new Date().getFullYear()} {site.name}</span>
+      <a class="powered" href={site.builtBy.href}>Powered by <img src={u('/brand/terrific-logo-2026.png')} alt={site.builtBy.name} width="95" height="32"></a>
+    </div>
+  </div>
+</footer>

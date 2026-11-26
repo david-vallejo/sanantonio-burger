@@ -1,0 +1,88 @@
+---
+// Home: photo hero, the four signature burgers, street plates, the yard, visit.
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Price from '../components/Price.astro';
+import Visit from '../components/Visit.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+import { sections } from '../data/menu.js';
+import { u } from '../lib/url.js';
+
+const [burgers, street] = sections;
+const toppings = ['papitas', 'piña', 'aguacate', 'huevo frito', 'tocineta', 'salsa de ajo', 'cebolla caramelizada', 'alioli de cilantro'];
+---
+<Base>
+  <section class="hero">
+    <div class="hero__copy">
+      <h1 class="display hero__h">Burgers<br>con todo.</h1>
+      <p class="hero__sub">Colombian street burgers off the grill in Riverview. Eight ounces of beef, crispy potato sticks, pineapple sauce, and a fried egg if you want one.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--flame" href={site.orderUrl} target="_blank" rel="noopener"><Icon name="bag" /> Order online</a>
+        <a class="btn btn--ghost" href={u('/menu/')}>See the menu</a>
+      </div>
+    </div>
+    <Pic class="hero__photo" name="la-reina-mural" eager sizes="(max-width: 900px) 100vw, 50vw"
+      alt="La Reina burger with fried egg, bacon and melted cheese in front of the toucan mural" />
+  </section>
+
+  <div class="toppings" aria-hidden="true">
+    <p>{toppings.map(t => <span>{t}<Icon name="flame" /></span>)}</p>
+  </div>
+
+  <section class="four" id="burgers" aria-labelledby="four-h">
+    <div class="wrap four__head">
+      <h2 id="four-h" class="display section-h">The four</h2>
+      <p class="lede">{burgers.note}</p>
+    </div>
+    <ul class="wrap burgers">
+      {burgers.items.map(b => (
+        <li class:list={['burger', { 'burger--stamp': !b.image }]}>
+          {b.image
+            ? <Pic class="burger__photo" name={b.image} alt={`${b.name} burger`} sizes="(max-width: 900px) 100vw, 40vw" />
+            : <div class="burger__stamp" aria-hidden="true"><b>#1</b><span>most ordered</span></div>}
+          <div class="burger__copy">
+            {b.badge && <span class="badge">{b.badge}</span>}
+            <h3 class="script burger__name">{b.name}</h3>
+            <p>{b.desc}</p>
+            <Price value={b.price} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="wrap center"><a class="btn btn--char" href={u('/menu/')}>Full menu, add-ons and sauces</a></p>
+  </section>
+
+  <section class="street" aria-labelledby="street-h">
+    <div class="wrap street__grid">
+      <div>
+        <h2 id="street-h" class="display section-h">Not a burger night?</h2>
+        <p class="lede">Salchipapa and Colombian hot dogs, loaded the way they do it back home.</p>
+      </div>
+      <ul class="street__list">
+        {street.items.map(s => (
+          <li>
+            <div class="street__line"><span class="script">{s.name}</span><Price value={s.price} /></div>
+            <p>{s.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="yard" aria-labelledby="yard-h">
+    <Pic class="yard__img" name="the-yard" sizes="100vw"
+      alt="The San Antonio Burgers trailer under the oaks, with a picnic table, string lights and a tropical mural" />
+    <div class="yard__copy">
+      <h2 id="yard-h" class="display">Eat under the oaks.</h2>
+      <p>Picnic tables, string lights and the toucan mural out back at Cali Eatery. Grab a tray and stay a while.</p>
+    </div>
+  </section>
+
+  <div class="duo">
+    <Pic name="burger-overhead" alt="Cheeseburger, fries and house sauce on a kraft-lined tray" sizes="(max-width: 700px) 100vw, 50vw" />
+    <Pic name="la-callejera" alt="La Callejera cheeseburger with house sauce" sizes="(max-width: 700px) 100vw, 50vw" />
+  </div>
+
+  <Visit />
+</Base>

@@ -1,0 +1,24 @@
+---
+// One menu section: script item names, dotted leaders, board-style prices.
+import Price from './Price.astro';
+interface Item { name: string; price: string; desc: string; badge?: string; }
+interface Props { id: string; title: string; note?: string; items: Item[]; }
+const { id, title, note, items } = Astro.props;
+---
+<section class="menu-sec" id={id} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} class="menu-sec__h">{title}</h2>
+  {note && <p class="menu-sec__note">{note}</p>}
+  <ul class="menu-list">
+    {items.map(it => (
+      <li class="menu-item">
+        <div class="menu-item__line">
+          <h3 class="script menu-item__name">{it.name}</h3>
+          <span class="leader" aria-hidden="true"></span>
+          <Price value={it.price} />
+        </div>
+        {it.badge && <span class="badge">{it.badge}</span>}
+        <p class="menu-item__desc">{it.desc}</p>
+      </li>
+    ))}
+  </ul>
+</section>

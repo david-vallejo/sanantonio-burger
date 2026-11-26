@@ -1,0 +1,40 @@
+---
+// Top info bar, sticky header and slide-in mobile menu. Links: src/data/site.js.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site.js';
+import { u } from '../lib/url.js';
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isCurrent = (href: string) => !href.includes('#') && (path.slice(base.length) || '/').startsWith(href);
+const a = site.address;
+---
+<div class="topbar">
+  <div class="wrap">
+    <a href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> {a.venue}, {a.street}, {a.city}</a>
+    <a href={`tel:${site.phoneTel}`}><Icon name="phone" /> {site.phone}</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      {nav.map(i => <a href={u(i.href)} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a>)}
+    </nav>
+    <a class="btn btn--flame header__order" href={site.orderUrl} target="_blank" rel="noopener"><Icon name="bag" /> Order online</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-menu-open><Icon name="menu" /></button>
+  </div>
+</header>
+
+<div class="mobile-nav" data-menu hidden>
+  <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mobile-nav__top">
+      <Logo />
+      <button class="mobile-nav__close" type="button" aria-label="Close menu" data-menu-close><Icon name="close" /></button>
+    </div>
+    {nav.map(i => <a class="mobile-nav__link" href={u(i.href)} data-menu-close>{i.label}</a>)}
+    <a class="btn btn--flame btn--block" href={site.orderUrl} target="_blank" rel="noopener">Order online</a>
+    <a class="btn btn--ghost btn--block" href={`tel:${site.phoneTel}`}><Icon name="phone" /> {site.phone}</a>
+  </div>
+</div>
