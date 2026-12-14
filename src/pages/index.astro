@@ -19,6 +19,7 @@ const toppings = ['papitas', 'piña', 'aguacate', 'huevo frito', 'tocineta', 'sa
       <p class="hero__sub">Colombian street burgers off the grill in Riverview. Eight ounces of beef, crispy potato sticks, pineapple sauce, and a fried egg if you want one.</p>
       <div class="hero__ctas">
         <a class="btn btn--flame" href={site.orderUrl} target="_blank" rel="noopener"><Icon name="bag" /> Order online</a>
+        {site.delivery.map(d => <a class="btn btn--char" href={d.href} target="_blank" rel="noopener">Order on {d.name}</a>)}
         <a class="btn btn--ghost" href={u('/menu/')}>See the menu</a>
       </div>
     </div>
@@ -46,6 +47,7 @@ const toppings = ['papitas', 'piña', 'aguacate', 'huevo frito', 'tocineta', 'sa
             <h3 class="script burger__name">{b.name}</h3>
             <p>{b.desc}</p>
             <Price value={b.price} />
+            {b.toast && <a class="order-item" href={site.toastItem(b.toast)} target="_blank" rel="noopener">Order {b.name}</a>}
           </div>
         </li>
       ))}

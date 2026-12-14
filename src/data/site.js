@@ -14,7 +14,11 @@ export const site = {
   email: 'info@sanantonio-burger.com',
 
   // Online ordering (Cali Eatery's Toast page, shared with the other kitchens)
-  orderUrl: 'https://www.toasttab.com/local/order/cali-aji-kitchen-bakery-10664-u-s-301',
+  orderUrl: 'https://toast.app/r/cali-aji-kitchen-bakery-10664-u-s-301/order',
+  toastItem: (guid) => `https://toast.app/r/cali-aji-kitchen-bakery-10664-u-s-301/order/item-x_${guid}`,
+  delivery: [
+    { name: 'DoorDash', href: 'https://www.doordash.com/store/san-antonio-burgers-riverview-32125613/' },
+  ],
 
   address: { venue: 'Inside Cali Eatery', street: '10664 US-301', city: 'Riverview', state: 'FL', zip: '33578' },
   mapsUrl: 'https://maps.google.com/?q=10664+US-301,+Riverview,+FL+33578',

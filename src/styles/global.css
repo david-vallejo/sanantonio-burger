@@ -252,3 +252,5 @@ svg[class^="i-"] { width: 1.05em; height: 1.05em; flex: none; }
   .yard { min-height: 460px; }
   .bottom .wrap { flex-direction: column; }
 }
+
+.order-item{display:inline-flex;align-items:center;min-height:44px;margin-top:.35rem;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
